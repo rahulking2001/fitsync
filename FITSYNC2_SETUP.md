@@ -1,9 +1,15 @@
-# FitSync 2.0 setup (Stage 1)
+# FitSync 2.0
 
 FitSync 2.0 lives in `web/` (React, TypeScript, Vite, Firebase). The original Flask app
 (`app/`, `run.py`, the data scripts) is unchanged and still runs as before.
 
 Everything here works on the free **Spark** plan. Do not add a billing account.
+
+## What it does
+
+Home with customisable widgets, habits, tasks and custom trackers, water, steps, sleep, notes,
+food and protein, workouts and personal records, a month and week calendar with editable history,
+daily, weekly and monthly charts, and a private two-person connection with live sharing.
 
 ## 1. Firebase console (https://console.firebase.google.com, project `fitsync-e55a0`)
 
@@ -29,15 +35,17 @@ password policy under Authentication > Settings, if your project offers it.
 
 Not enabled. Accounts work immediately and no rule requires a verified address.
 
-## 4. Who can register
+## 4. Who can register and what a partner sees
 
-Anyone who finds the site can create an account. The rules only let them reach their own
-profile. Sharing between the two of you will require an invitation (a later stage).
+Anyone who finds the site can create an account. The rules only let them reach their own data.
+Two accounts connect with a single-use code (Together page) that expires after 7 days. Everything
+starts private. A partner can only read the summaries you switch on, for the last 31 days; notes,
+food names, sleep times and your private records are never copied to them.
 
 ## 5. Tests
 
-GitHub Actions (`.github/workflows/ci.yml`) builds the app and tests the rules and the login
-flows against local emulators. Tests use no secrets; deployment is described in section 6. On a fork, open the
+GitHub Actions (`.github/workflows/ci.yml`) builds the app, runs the logic tests, and tests the
+rules and a two-account walkthrough against local emulators. Tests use no secrets; deployment is described in section 6. On a fork, open the
 **Actions** tab once and enable workflows.
 
 To run on your own computer (Node 22.12+, Java 21+):
@@ -46,6 +54,7 @@ To run on your own computer (Node 22.12+, Java 21+):
 cd web
 npm ci
 npm run build
+npm run test:unit
 npm run test:rules
 npx playwright install chromium
 npm run test:e2e
@@ -68,14 +77,28 @@ Pushing to `fitsync-firebase-migration` then deploys to https://fitsync-e55a0.we
 
 ## Account deletion
 
-Users delete their own account from the home screen after re-entering their password. The
-profile is removed first, then the login. The rules require a sign-in from the last 5 minutes.
-No groups or other user data exist yet; each later feature must add its cleanup here.
-Another device that is still signed in could recreate a profile for up to an hour.
+Settings > Delete account, after re-entering the password. The connection and shared copies are
+removed first, then invitations, trackers and daily records, then the profile and login. Deleting
+the profile requires a sign-in from the last 5 minutes. Another device that is still signed in
+could recreate data for up to an hour. Every new kind of data must add its cleanup to
+`deleteUserData` in `web/src/data/store.ts`.
 
-## Not in Stage 1
+## Changing the app
 
-Profile editing, two-person groups, widgets, trackers, calendar, analytics.
+- Database writes: `web/src/data/store.ts`. Matching validation: `firestore.rules`.
+- New Home widget: see the comment at the top of `web/src/widgets/registry.tsx`.
+- Exercise and food lists: generated from the original app by `web/scripts/extract_seed.py`.
+
+## Limitations
+
+- Reminders appear only while FitSync is open in the browser (no free push server).
+- Needs a connection; there is no offline copy stored on the device.
+- Home and streaks load the last 120 days; Calendar, Progress and Fitness load older data on demand.
+- Steps are typed in by hand. Protein is entered by you, because the food list has none.
+- Profile pictures are small images stored with the profile (no file storage on this plan).
+- Dates use the Asia/Kolkata time zone.
+- Not carried over from the Flask app: AI coach, badges, calorie calculator, calories burned,
+  and existing SQLite data.
 
 ## Known dependency warnings
 

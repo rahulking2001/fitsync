@@ -1,18 +1,10 @@
 import { FirebaseError } from 'firebase/app';
 import { deleteDoc, doc, onSnapshot, serverTimestamp, setDoc } from 'firebase/firestore';
 import { db } from '../firebase/app';
+import type { Preferences, Profile, Theme } from '../lib/model';
 
-export type Theme = 'system' | 'light' | 'dark';
-
-export interface Preferences {
-  theme: Theme;
-  waterGoalMl: number;
-}
-
-export interface NewProfile {
-  displayName: string;
-  preferences: Preferences;
-}
+export type { Preferences, Theme };
+export type NewProfile = Pick<Profile, 'displayName' | 'preferences'>;
 
 export const DEFAULT_PREFERENCES: Preferences = { theme: 'system', waterGoalMl: 2500 };
 export const TIMEZONE = 'Asia/Kolkata';
@@ -20,7 +12,7 @@ export const TIMEZONE = 'Asia/Kolkata';
 export type ProfileState =
   | { status: 'loading' }
   | { status: 'missing' }
-  | { status: 'ready'; profile: NewProfile; unsaved: boolean }
+  | { status: 'ready'; profile: Profile; unsaved: boolean }
   | { status: 'error' };
 
 const profileRef = (uid: string) => doc(db, 'users', uid);
@@ -67,7 +59,7 @@ export function watchProfile(uid: string, onChange: (state: ProfileState) => voi
       if (snapshot.exists()) {
         onChange({
           status: 'ready',
-          profile: snapshot.data() as NewProfile,
+          profile: snapshot.data() as Profile,
           unsaved: snapshot.metadata.hasPendingWrites,
         });
       } else if (!snapshot.metadata.fromCache) {

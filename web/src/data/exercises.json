@@ -1,0 +1,501 @@
+[
+{
+"name": "Badminton",
+"category": "Sports",
+"muscle": "",
+"equipment": "",
+"how": "Badminton game"
+},
+{
+"name": "Barbell Bench Press",
+"category": "Chest",
+"muscle": "Pectorals",
+"equipment": "Barbell",
+"how": "Lie on bench, grip barbell slightly wider than shoulders, lower to chest, press up",
+"video": "https://www.youtube.com/watch?v=gRVjAtPip0Y"
+},
+{
+"name": "Barbell Curls",
+"category": "Arms",
+"muscle": "Biceps",
+"equipment": "Barbell",
+"how": "Curl barbell up to chest, lower slowly"
+},
+{
+"name": "Barbell Rows",
+"category": "Back",
+"muscle": "Middle Traps, Rhomboids",
+"equipment": "Barbell",
+"how": "Bent over position, pull bar to lower chest",
+"video": "https://www.youtube.com/watch?v=vT2GjY_Umpw"
+},
+{
+"name": "Barbell Squat",
+"category": "Legs",
+"muscle": "Quadriceps, Glutes",
+"equipment": "Barbell",
+"how": "Bar on upper back, squat down and up",
+"video": "https://www.youtube.com/watch?v=YaXPRqUwItQ"
+},
+{
+"name": "Basketball",
+"category": "Sports",
+"muscle": "",
+"equipment": "",
+"how": "Basketball game"
+},
+{
+"name": "Bollywood Dance",
+"category": "Dance",
+"muscle": "",
+"equipment": "",
+"how": "Indian dance workout"
+},
+{
+"name": "Bulgarian Split Squat",
+"category": "Legs",
+"muscle": "Quadriceps, Glutes",
+"equipment": "Bodyweight",
+"how": "Rear foot elevated, squat down on front leg"
+},
+{
+"name": "Burpees",
+"category": "Cardio",
+"muscle": "Full Body",
+"equipment": "Bodyweight",
+"how": "Squat, jump back to plank, push-up, jump forward, jump up",
+"video": "https://www.youtube.com/watch?v=JZQA08SlJnM"
+},
+{
+"name": "Calf Raises",
+"category": "Legs",
+"muscle": "Calves",
+"equipment": "Bodyweight",
+"how": "Rise up on toes, lower slowly"
+},
+{
+"name": "Chest Dips",
+"category": "Chest",
+"muscle": "Lower Pectorals",
+"equipment": "Bodyweight",
+"how": "Lean forward on dip bars, lower and press back up"
+},
+{
+"name": "Chin-ups",
+"category": "Back",
+"muscle": "Latissimus Dorsi",
+"equipment": "Bodyweight",
+"how": "Underhand grip, pull up until chin over bar"
+},
+{
+"name": "Close-Grip Bench Press",
+"category": "Arms",
+"muscle": "Triceps",
+"equipment": "Barbell",
+"how": "Narrow grip bench press, elbows close to body"
+},
+{
+"name": "Cricket",
+"category": "Sports",
+"muscle": "",
+"equipment": "",
+"how": "Cricket match"
+},
+{
+"name": "Crunches",
+"category": "Core",
+"muscle": "Abdominals",
+"equipment": "Bodyweight",
+"how": "Lie on back, curl shoulders toward knees"
+},
+{
+"name": "Cycling",
+"category": "Cardio",
+"muscle": "Cardiovascular",
+"equipment": "Bike",
+"how": "Maintain consistent pedaling rhythm"
+},
+{
+"name": "Dead Bug",
+"category": "Core",
+"muscle": "Core",
+"equipment": "Bodyweight",
+"how": "Lie on back, extend opposite arm and leg"
+},
+{
+"name": "Deadlift",
+"category": "Back",
+"muscle": "Entire Back",
+"equipment": "Barbell",
+"how": "Hip hinge movement, keep bar close to body",
+"video": "https://www.youtube.com/watch?v=op9kVnSso6Q"
+},
+{
+"name": "Decline Barbell Bench Press",
+"category": "Chest",
+"muscle": "Lower Pectorals",
+"equipment": "Barbell",
+"how": "Set bench to decline position, perform bench press motion"
+},
+{
+"name": "Dumbbell Bench Press",
+"category": "Chest",
+"muscle": "Pectorals",
+"equipment": "Dumbbell",
+"how": "Lie on bench with dumbbells, press up and together"
+},
+{
+"name": "Dumbbell Curls",
+"category": "Arms",
+"muscle": "Biceps",
+"equipment": "Dumbbell",
+"how": "Curl dumbbells up, can be alternating or simultaneous"
+},
+{
+"name": "Dumbbell Flyes",
+"category": "Chest",
+"muscle": "Pectorals",
+"equipment": "Dumbbell",
+"how": "Lie on bench, arc dumbbells down and up in wide motion"
+},
+{
+"name": "Dumbbell Shoulder Press",
+"category": "Shoulders",
+"muscle": "Anterior Deltoids",
+"equipment": "Dumbbell",
+"how": "Press dumbbells overhead simultaneously",
+"video": "https://www.youtube.com/watch?v=B-aVuyhvLHU"
+},
+{
+"name": "Elliptical",
+"category": "Cardio",
+"muscle": "Cardiovascular",
+"equipment": "Elliptical",
+"how": "Smooth elliptical motion with handles"
+},
+{
+"name": "Football",
+"category": "Sports",
+"muscle": "",
+"equipment": "",
+"how": "Football/soccer game"
+},
+{
+"name": "Front Raises",
+"category": "Shoulders",
+"muscle": "Anterior Deltoids",
+"equipment": "Dumbbell",
+"how": "Raise dumbbell forward to shoulder height"
+},
+{
+"name": "Front Squat",
+"category": "Legs",
+"muscle": "Quadriceps",
+"equipment": "Barbell",
+"how": "Bar on front shoulders, squat down and up"
+},
+{
+"name": "Hammer Curls",
+"category": "Arms",
+"muscle": "Biceps, Forearms",
+"equipment": "Dumbbell",
+"how": "Curl with neutral grip, like holding hammer"
+},
+{
+"name": "Hiking",
+"category": "Walking",
+"muscle": "",
+"equipment": "",
+"how": "Trail hiking"
+},
+{
+"name": "Hip Hop",
+"category": "Dance",
+"muscle": "",
+"equipment": "",
+"how": "Hip hop dance class"
+},
+{
+"name": "Incline Barbell Bench Press",
+"category": "Chest",
+"muscle": "Upper Pectorals",
+"equipment": "Barbell",
+"how": "Set bench to 30-45 degrees, perform bench press motion"
+},
+{
+"name": "Incline Dumbbell Press",
+"category": "Chest",
+"muscle": "Upper Pectorals",
+"equipment": "Dumbbell",
+"how": "Incline bench, press dumbbells up and together"
+},
+{
+"name": "Jump Rope",
+"category": "Cardio",
+"muscle": "Cardiovascular",
+"equipment": "Jump Rope",
+"how": "Jump over rope with light bouncing motion"
+},
+{
+"name": "Lat Pulldown",
+"category": "Back",
+"muscle": "Latissimus Dorsi",
+"equipment": "Cable",
+"how": "Wide grip, pull bar down to upper chest",
+"video": "https://www.youtube.com/watch?v=CAwf7n6Luuc"
+},
+{
+"name": "Lateral Raises",
+"category": "Shoulders",
+"muscle": "Medial Deltoids",
+"equipment": "Dumbbell",
+"how": "Raise dumbbells out to sides until parallel"
+},
+{
+"name": "Leg Curls",
+"category": "Legs",
+"muscle": "Hamstrings",
+"equipment": "Machine",
+"how": "Lie/sit on machine, curl heels to glutes"
+},
+{
+"name": "Leg Extensions",
+"category": "Legs",
+"muscle": "Quadriceps",
+"equipment": "Machine",
+"how": "Sit on machine, extend legs straight"
+},
+{
+"name": "Leg Press",
+"category": "Legs",
+"muscle": "Quadriceps, Glutes",
+"equipment": "Machine",
+"how": "Feet on platform, press weight up",
+"video": "https://www.youtube.com/watch?v=IZxyjW7MPJQ"
+},
+{
+"name": "Leg Raises",
+"category": "Core",
+"muscle": "Lower Abs",
+"equipment": "Bodyweight",
+"how": "Lie on back, raise straight legs up"
+},
+{
+"name": "Lunges",
+"category": "Strength",
+"muscle": "",
+"equipment": "",
+"how": "Leg strength and balance",
+"video": "https://www.youtube.com/watch?v=QOVaHwm-Q6U"
+},
+{
+"name": "Mountain Climbers",
+"category": "Core",
+"muscle": "Core",
+"equipment": "Bodyweight",
+"how": "Plank position, alternate bringing knees to chest"
+},
+{
+"name": "One-Arm Dumbbell Row",
+"category": "Back",
+"muscle": "Latissimus Dorsi",
+"equipment": "Dumbbell",
+"how": "Support on bench, row dumbbell to hip"
+},
+{
+"name": "Overhead Press",
+"category": "Shoulders",
+"muscle": "Anterior Deltoids",
+"equipment": "Barbell",
+"how": "Press barbell overhead from shoulder level",
+"video": "https://www.youtube.com/watch?v=qEwKCR5JCog"
+},
+{
+"name": "Overhead Tricep Extension",
+"category": "Arms",
+"muscle": "Triceps",
+"equipment": "Dumbbell",
+"how": "Hold dumbbell overhead, lower behind head"
+},
+{
+"name": "Plank",
+"category": "Core",
+"muscle": "Core",
+"equipment": "Bodyweight",
+"how": "Hold body straight in push-up position",
+"video": "https://www.youtube.com/watch?v=pSHjTRCQxIw"
+},
+{
+"name": "Power Walking",
+"category": "Walking",
+"muscle": "",
+"equipment": "",
+"how": "Fast-paced walking"
+},
+{
+"name": "Power Yoga",
+"category": "Flexibility",
+"muscle": "",
+"equipment": "",
+"how": "Intense yoga workout"
+},
+{
+"name": "Pull-ups",
+"category": "Back",
+"muscle": "Latissimus Dorsi",
+"equipment": "Bodyweight",
+"how": "Hang from bar, pull body up until chin over bar",
+"video": "https://www.youtube.com/watch?v=eGo4IYlbE5g"
+},
+{
+"name": "Push-ups",
+"category": "Chest",
+"muscle": "Pectorals",
+"equipment": "Bodyweight",
+"how": "Start in plank, lower chest to ground, push back up",
+"video": "https://www.youtube.com/watch?v=IODxDxX7oi4"
+},
+{
+"name": "Rear Delt Flyes",
+"category": "Shoulders",
+"muscle": "Posterior Deltoids",
+"equipment": "Dumbbell",
+"how": "Bend over, raise dumbbells out to sides"
+},
+{
+"name": "Romanian Deadlift",
+"category": "Legs",
+"muscle": "Hamstrings, Glutes",
+"equipment": "Barbell",
+"how": "Keep knees slightly bent, hinge at hips",
+"video": "https://www.youtube.com/watch?v=JCXUYuzwNrM"
+},
+{
+"name": "Rowing",
+"category": "Cardio",
+"muscle": "",
+"equipment": "",
+"how": "Rowing machine workout"
+},
+{
+"name": "Rowing Machine",
+"category": "Cardio",
+"muscle": "Full Body Cardio",
+"equipment": "Rowing Machine",
+"how": "Drive with legs, pull with arms, reverse motion"
+},
+{
+"name": "Running",
+"category": "Cardio",
+"muscle": "",
+"equipment": "",
+"how": "Outdoor or treadmill running"
+},
+{
+"name": "Russian Twists",
+"category": "Core",
+"muscle": "Obliques",
+"equipment": "Bodyweight",
+"how": "Sit with feet up, rotate torso side to side"
+},
+{
+"name": "Seated Cable Row",
+"category": "Back",
+"muscle": "Middle Traps, Rhomboids",
+"equipment": "Cable",
+"how": "Sit upright, pull cable to lower chest"
+},
+{
+"name": "Shrugs",
+"category": "Shoulders",
+"muscle": "Trapezius",
+"equipment": "Dumbbell",
+"how": "Lift shoulders straight up and hold"
+},
+{
+"name": "Stretching",
+"category": "Flexibility",
+"muscle": "",
+"equipment": "",
+"how": "Basic stretching routine"
+},
+{
+"name": "Swimming",
+"category": "Cardio",
+"muscle": "",
+"equipment": "",
+"how": "Freestyle swimming"
+},
+{
+"name": "T-Bar Row",
+"category": "Back",
+"muscle": "Middle Traps, Rhomboids",
+"equipment": "T-Bar",
+"how": "Straddle T-bar, pull to chest with neutral grip"
+},
+{
+"name": "Tennis",
+"category": "Sports",
+"muscle": "",
+"equipment": "",
+"how": "Tennis match"
+},
+{
+"name": "Treadmill Running",
+"category": "Cardio",
+"muscle": "Cardiovascular",
+"equipment": "Treadmill",
+"how": "Maintain steady pace, monitor heart rate"
+},
+{
+"name": "Tricep Dips",
+"category": "Arms",
+"muscle": "Triceps",
+"equipment": "Bodyweight",
+"how": "Dip down on parallel bars or bench",
+"video": "https://www.youtube.com/watch?v=6kALZikXxLc"
+},
+{
+"name": "Tricep Pushdowns",
+"category": "Arms",
+"muscle": "Triceps",
+"equipment": "Cable",
+"how": "Push cable attachment down, squeeze triceps"
+},
+{
+"name": "Upright Rows",
+"category": "Shoulders",
+"muscle": "Medial Deltoids, Traps",
+"equipment": "Barbell",
+"how": "Pull bar up along body to chest level"
+},
+{
+"name": "Walking",
+"category": "Walking",
+"muscle": "",
+"equipment": "",
+"how": "Brisk walking"
+},
+{
+"name": "Walking Lunges",
+"category": "Legs",
+"muscle": "Quadriceps, Glutes",
+"equipment": "Bodyweight",
+"how": "Step forward into lunge, alternate legs",
+"video": "https://www.youtube.com/watch?v=QOVaHwm-Q6U"
+},
+{
+"name": "Yoga",
+"category": "Flexibility",
+"muscle": "",
+"equipment": "",
+"how": "Gentle yoga flow"
+},
+{
+"name": "Zumba",
+"category": "Dance",
+"muscle": "",
+"equipment": "",
+"how": "Latin dance fitness"
+}
+]

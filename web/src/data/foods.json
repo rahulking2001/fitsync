@@ -1,0 +1,1178 @@
+[
+{
+"name": "Scrambled Eggs",
+"calories": 140,
+"serving": "2 eggs",
+"category": "Breakfast"
+},
+{
+"name": "Fried Egg",
+"calories": 90,
+"serving": "1 large egg",
+"category": "Breakfast"
+},
+{
+"name": "Boiled Egg",
+"calories": 68,
+"serving": "1 large egg",
+"category": "Breakfast"
+},
+{
+"name": "Egg White Omelette",
+"calories": 100,
+"serving": "3 egg whites",
+"category": "Breakfast"
+},
+{
+"name": "French Toast",
+"calories": 150,
+"serving": "1 slice",
+"category": "Breakfast"
+},
+{
+"name": "Pancakes",
+"calories": 175,
+"serving": "2 medium (100g)",
+"category": "Breakfast"
+},
+{
+"name": "Waffles",
+"calories": 200,
+"serving": "1 waffle (75g)",
+"category": "Breakfast"
+},
+{
+"name": "Oatmeal",
+"calories": 150,
+"serving": "1 cup cooked (240g)",
+"category": "Breakfast"
+},
+{
+"name": "Granola",
+"calories": 250,
+"serving": "1/2 cup (60g)",
+"category": "Breakfast"
+},
+{
+"name": "Corn Flakes",
+"calories": 100,
+"serving": "1 cup (30g)",
+"category": "Breakfast"
+},
+{
+"name": "Muesli",
+"calories": 200,
+"serving": "1/2 cup (60g)",
+"category": "Breakfast"
+},
+{
+"name": "Bread Toast",
+"calories": 80,
+"serving": "1 slice (30g)",
+"category": "Breakfast"
+},
+{
+"name": "Bagel",
+"calories": 245,
+"serving": "1 medium (90g)",
+"category": "Breakfast"
+},
+{
+"name": "Croissant",
+"calories": 230,
+"serving": "1 medium (60g)",
+"category": "Breakfast"
+},
+{
+"name": "English Muffin",
+"calories": 130,
+"serving": "1 muffin (60g)",
+"category": "Breakfast"
+},
+{
+"name": "Peanut Butter Toast",
+"calories": 190,
+"serving": "1 slice with 1 tbsp PB",
+"category": "Breakfast"
+},
+{
+"name": "Avocado Toast",
+"calories": 220,
+"serving": "1 slice with 1/4 avocado",
+"category": "Breakfast"
+},
+{
+"name": "Greek Yogurt",
+"calories": 100,
+"serving": "1 cup (170g)",
+"category": "Breakfast"
+},
+{
+"name": "Regular Yogurt",
+"calories": 150,
+"serving": "1 cup (245g)",
+"category": "Breakfast"
+},
+{
+"name": "Smoothie Bowl",
+"calories": 300,
+"serving": "1 bowl (350g)",
+"category": "Breakfast"
+},
+{
+"name": "Protein Shake",
+"calories": 150,
+"serving": "1 scoop (30g)",
+"category": "Breakfast"
+},
+{
+"name": "Idli",
+"calories": 35,
+"serving": "1 piece (40g)",
+"category": "Indian Breakfast"
+},
+{
+"name": "Dosa",
+"calories": 120,
+"serving": "1 piece (50g)",
+"category": "Indian Breakfast"
+},
+{
+"name": "Masala Dosa",
+"calories": 250,
+"serving": "1 piece (150g)",
+"category": "Indian Breakfast"
+},
+{
+"name": "Puri",
+"calories": 150,
+"serving": "1 piece (25g)",
+"category": "Indian Breakfast"
+},
+{
+"name": "Paratha",
+"calories": 180,
+"serving": "1 piece (60g)",
+"category": "Indian Breakfast"
+},
+{
+"name": "Aloo Paratha",
+"calories": 250,
+"serving": "1 piece (100g)",
+"category": "Indian Breakfast"
+},
+{
+"name": "Upma",
+"calories": 200,
+"serving": "1 cup (150g)",
+"category": "Indian Breakfast"
+},
+{
+"name": "Poha",
+"calories": 180,
+"serving": "1 cup (150g)",
+"category": "Indian Breakfast"
+},
+{
+"name": "Medu Vada",
+"calories": 180,
+"serving": "1 piece (60g)",
+"category": "Indian Breakfast"
+},
+{
+"name": "Sambar",
+"calories": 80,
+"serving": "1 cup (240ml)",
+"category": "Indian Breakfast"
+},
+{
+"name": "Coconut Chutney",
+"calories": 60,
+"serving": "2 tbsp (30g)",
+"category": "Indian Breakfast"
+},
+{
+"name": "Chole Bhature",
+"calories": 450,
+"serving": "1 plate",
+"category": "Indian Breakfast"
+},
+{
+"name": "Pongal",
+"calories": 200,
+"serving": "1 cup (150g)",
+"category": "Indian Breakfast"
+},
+{
+"name": "Uttapam",
+"calories": 180,
+"serving": "1 piece (80g)",
+"category": "Indian Breakfast"
+},
+{
+"name": "White Rice",
+"calories": 130,
+"serving": "1 cup cooked (150g)",
+"category": "Main Course"
+},
+{
+"name": "Brown Rice",
+"calories": 110,
+"serving": "1 cup cooked (150g)",
+"category": "Main Course"
+},
+{
+"name": "Basmati Rice",
+"calories": 140,
+"serving": "1 cup cooked (150g)",
+"category": "Main Course"
+},
+{
+"name": "Fried Rice",
+"calories": 230,
+"serving": "1 cup (150g)",
+"category": "Main Course"
+},
+{
+"name": "Jeera Rice",
+"calories": 160,
+"serving": "1 cup (150g)",
+"category": "Main Course"
+},
+{
+"name": "Roti",
+"calories": 80,
+"serving": "1 piece (30g)",
+"category": "Main Course"
+},
+{
+"name": "Chapati",
+"calories": 70,
+"serving": "1 piece (25g)",
+"category": "Main Course"
+},
+{
+"name": "Naan",
+"calories": 140,
+"serving": "1 piece (60g)",
+"category": "Main Course"
+},
+{
+"name": "Garlic Naan",
+"calories": 160,
+"serving": "1 piece (65g)",
+"category": "Main Course"
+},
+{
+"name": "Dal",
+"calories": 120,
+"serving": "1 cup (150g)",
+"category": "Main Course"
+},
+{
+"name": "Dal Makhani",
+"calories": 200,
+"serving": "1 cup (150g)",
+"category": "Main Course"
+},
+{
+"name": "Rajma",
+"calories": 180,
+"serving": "1 cup (150g)",
+"category": "Main Course"
+},
+{
+"name": "Chicken Curry",
+"calories": 250,
+"serving": "1 cup (150g)",
+"category": "Main Course"
+},
+{
+"name": "Butter Chicken",
+"calories": 320,
+"serving": "1 cup (150g)",
+"category": "Main Course"
+},
+{
+"name": "Chicken Tikka",
+"calories": 200,
+"serving": "6 pieces (150g)",
+"category": "Main Course"
+},
+{
+"name": "Tandoori Chicken",
+"calories": 220,
+"serving": "1 quarter (150g)",
+"category": "Main Course"
+},
+{
+"name": "Paneer Curry",
+"calories": 280,
+"serving": "1 cup (150g)",
+"category": "Main Course"
+},
+{
+"name": "Palak Paneer",
+"calories": 260,
+"serving": "1 cup (150g)",
+"category": "Main Course"
+},
+{
+"name": "Paneer Tikka",
+"calories": 240,
+"serving": "6 pieces (150g)",
+"category": "Main Course"
+},
+{
+"name": "Aloo Gobi",
+"calories": 180,
+"serving": "1 cup (150g)",
+"category": "Main Course"
+},
+{
+"name": "Mixed Vegetable Curry",
+"calories": 150,
+"serving": "1 cup (150g)",
+"category": "Main Course"
+},
+{
+"name": "Biryani",
+"calories": 350,
+"serving": "1 cup (200g)",
+"category": "Main Course"
+},
+{
+"name": "Vegetable Biryani",
+"calories": 300,
+"serving": "1 cup (200g)",
+"category": "Main Course"
+},
+{
+"name": "Mutton Curry",
+"calories": 280,
+"serving": "1 cup (150g)",
+"category": "Main Course"
+},
+{
+"name": "Fish Curry",
+"calories": 180,
+"serving": "1 cup (150g)",
+"category": "Main Course"
+},
+{
+"name": "Egg Curry",
+"calories": 200,
+"serving": "2 eggs in gravy (150g)",
+"category": "Main Course"
+},
+{
+"name": "Samosa",
+"calories": 250,
+"serving": "1 piece (60g)",
+"category": "Snacks"
+},
+{
+"name": "Pakora",
+"calories": 180,
+"serving": "1 piece (30g)",
+"category": "Snacks"
+},
+{
+"name": "Bhel Puri",
+"calories": 200,
+"serving": "1 cup (100g)",
+"category": "Snacks"
+},
+{
+"name": "Pani Puri",
+"calories": 300,
+"serving": "1 plate (150g)",
+"category": "Snacks"
+},
+{
+"name": "Chaat",
+"calories": 300,
+"serving": "1 plate (150g)",
+"category": "Snacks"
+},
+{
+"name": "Vada Pav",
+"calories": 280,
+"serving": "1 piece (150g)",
+"category": "Snacks"
+},
+{
+"name": "Pav Bhaji",
+"calories": 350,
+"serving": "1 plate",
+"category": "Snacks"
+},
+{
+"name": "French Fries",
+"calories": 320,
+"serving": "1 medium (150g)",
+"category": "Snacks"
+},
+{
+"name": "Potato Chips",
+"calories": 150,
+"serving": "1 oz (28g)",
+"category": "Snacks"
+},
+{
+"name": "Popcorn",
+"calories": 30,
+"serving": "1 cup air-popped (8g)",
+"category": "Snacks"
+},
+{
+"name": "Pretzels",
+"calories": 110,
+"serving": "1 oz (28g)",
+"category": "Snacks"
+},
+{
+"name": "Crackers",
+"calories": 120,
+"serving": "5 crackers (30g)",
+"category": "Snacks"
+},
+{
+"name": "Cheese Cubes",
+"calories": 115,
+"serving": "1 oz (28g)",
+"category": "Snacks"
+},
+{
+"name": "String Cheese",
+"calories": 80,
+"serving": "1 piece (28g)",
+"category": "Snacks"
+},
+{
+"name": "Trail Mix",
+"calories": 140,
+"serving": "1/4 cup (30g)",
+"category": "Snacks"
+},
+{
+"name": "Energy Bar",
+"calories": 200,
+"serving": "1 bar (50g)",
+"category": "Snacks"
+},
+{
+"name": "Protein Bar",
+"calories": 180,
+"serving": "1 bar (50g)",
+"category": "Snacks"
+},
+{
+"name": "Nuts Mix",
+"calories": 170,
+"serving": "1/4 cup (30g)",
+"category": "Snacks"
+},
+{
+"name": "Almonds",
+"calories": 160,
+"serving": "1/4 cup (30g)",
+"category": "Snacks"
+},
+{
+"name": "Cashews",
+"calories": 155,
+"serving": "1/4 cup (30g)",
+"category": "Snacks"
+},
+{
+"name": "Walnuts",
+"calories": 185,
+"serving": "1/4 cup (30g)",
+"category": "Snacks"
+},
+{
+"name": "Peanuts",
+"calories": 160,
+"serving": "1/4 cup (30g)",
+"category": "Snacks"
+},
+{
+"name": "Pistachios",
+"calories": 160,
+"serving": "1/4 cup (30g)",
+"category": "Snacks"
+},
+{
+"name": "Apple",
+"calories": 95,
+"serving": "1 medium (180g)",
+"category": "Fruits"
+},
+{
+"name": "Banana",
+"calories": 105,
+"serving": "1 medium (120g)",
+"category": "Fruits"
+},
+{
+"name": "Orange",
+"calories": 62,
+"serving": "1 medium (130g)",
+"category": "Fruits"
+},
+{
+"name": "Grapes",
+"calories": 104,
+"serving": "1 cup (150g)",
+"category": "Fruits"
+},
+{
+"name": "Strawberries",
+"calories": 49,
+"serving": "1 cup (150g)",
+"category": "Fruits"
+},
+{
+"name": "Blueberries",
+"calories": 84,
+"serving": "1 cup (150g)",
+"category": "Fruits"
+},
+{
+"name": "Watermelon",
+"calories": 46,
+"serving": "1 cup diced (150g)",
+"category": "Fruits"
+},
+{
+"name": "Mango",
+"calories": 200,
+"serving": "1 cup diced (165g)",
+"category": "Fruits"
+},
+{
+"name": "Pineapple",
+"calories": 82,
+"serving": "1 cup diced (165g)",
+"category": "Fruits"
+},
+{
+"name": "Papaya",
+"calories": 62,
+"serving": "1 cup diced (150g)",
+"category": "Fruits"
+},
+{
+"name": "Pomegranate",
+"calories": 144,
+"serving": "1 cup seeds (175g)",
+"category": "Fruits"
+},
+{
+"name": "Kiwi",
+"calories": 42,
+"serving": "1 medium (70g)",
+"category": "Fruits"
+},
+{
+"name": "Pear",
+"calories": 102,
+"serving": "1 medium (180g)",
+"category": "Fruits"
+},
+{
+"name": "Peach",
+"calories": 59,
+"serving": "1 medium (150g)",
+"category": "Fruits"
+},
+{
+"name": "Plum",
+"calories": 30,
+"serving": "1 medium (65g)",
+"category": "Fruits"
+},
+{
+"name": "Cherries",
+"calories": 97,
+"serving": "1 cup (150g)",
+"category": "Fruits"
+},
+{
+"name": "Guava",
+"calories": 112,
+"serving": "1 cup (165g)",
+"category": "Fruits"
+},
+{
+"name": "Lychee",
+"calories": 125,
+"serving": "1 cup (190g)",
+"category": "Fruits"
+},
+{
+"name": "Dragon Fruit",
+"calories": 102,
+"serving": "1 cup (227g)",
+"category": "Fruits"
+},
+{
+"name": "Coconut",
+"calories": 283,
+"serving": "1 cup shredded (80g)",
+"category": "Fruits"
+},
+{
+"name": "Broccoli",
+"calories": 55,
+"serving": "1 cup cooked (150g)",
+"category": "Vegetables"
+},
+{
+"name": "Cauliflower",
+"calories": 25,
+"serving": "1 cup cooked (150g)",
+"category": "Vegetables"
+},
+{
+"name": "Spinach",
+"calories": 41,
+"serving": "1 cup cooked (180g)",
+"category": "Vegetables"
+},
+{
+"name": "Kale",
+"calories": 33,
+"serving": "1 cup cooked (130g)",
+"category": "Vegetables"
+},
+{
+"name": "Carrots",
+"calories": 52,
+"serving": "1 cup cooked (150g)",
+"category": "Vegetables"
+},
+{
+"name": "Bell Pepper",
+"calories": 39,
+"serving": "1 cup chopped (150g)",
+"category": "Vegetables"
+},
+{
+"name": "Tomato",
+"calories": 22,
+"serving": "1 medium (120g)",
+"category": "Vegetables"
+},
+{
+"name": "Cucumber",
+"calories": 16,
+"serving": "1 cup sliced (120g)",
+"category": "Vegetables"
+},
+{
+"name": "Lettuce",
+"calories": 5,
+"serving": "1 cup shredded (50g)",
+"category": "Vegetables"
+},
+{
+"name": "Cabbage",
+"calories": 22,
+"serving": "1 cup chopped (90g)",
+"category": "Vegetables"
+},
+{
+"name": "Green Beans",
+"calories": 44,
+"serving": "1 cup cooked (150g)",
+"category": "Vegetables"
+},
+{
+"name": "Peas",
+"calories": 134,
+"serving": "1 cup cooked (150g)",
+"category": "Vegetables"
+},
+{
+"name": "Corn",
+"calories": 143,
+"serving": "1 cup (150g)",
+"category": "Vegetables"
+},
+{
+"name": "Potato",
+"calories": 163,
+"serving": "1 medium boiled (150g)",
+"category": "Vegetables"
+},
+{
+"name": "Sweet Potato",
+"calories": 112,
+"serving": "1 medium baked (150g)",
+"category": "Vegetables"
+},
+{
+"name": "Onion",
+"calories": 44,
+"serving": "1 medium (110g)",
+"category": "Vegetables"
+},
+{
+"name": "Garlic",
+"calories": 4,
+"serving": "1 clove (3g)",
+"category": "Vegetables"
+},
+{
+"name": "Ginger",
+"calories": 5,
+"serving": "1 tbsp (6g)",
+"category": "Vegetables"
+},
+{
+"name": "Mushrooms",
+"calories": 22,
+"serving": "1 cup sliced (70g)",
+"category": "Vegetables"
+},
+{
+"name": "Eggplant",
+"calories": 35,
+"serving": "1 cup cooked (100g)",
+"category": "Vegetables"
+},
+{
+"name": "Gulab Jamun",
+"calories": 150,
+"serving": "1 piece (25g)",
+"category": "Desserts"
+},
+{
+"name": "Rasgulla",
+"calories": 120,
+"serving": "1 piece (30g)",
+"category": "Desserts"
+},
+{
+"name": "Jalebi",
+"calories": 200,
+"serving": "1 piece (40g)",
+"category": "Desserts"
+},
+{
+"name": "Kheer",
+"calories": 250,
+"serving": "1 cup (150g)",
+"category": "Desserts"
+},
+{
+"name": "Gajar Halwa",
+"calories": 280,
+"serving": "1 cup (150g)",
+"category": "Desserts"
+},
+{
+"name": "Ladoo",
+"calories": 120,
+"serving": "1 piece (30g)",
+"category": "Desserts"
+},
+{
+"name": "Barfi",
+"calories": 100,
+"serving": "1 piece (25g)",
+"category": "Desserts"
+},
+{
+"name": "Kulfi",
+"calories": 140,
+"serving": "1 piece (80ml)",
+"category": "Desserts"
+},
+{
+"name": "Ice Cream",
+"calories": 137,
+"serving": "1/2 cup (70g)",
+"category": "Desserts"
+},
+{
+"name": "Chocolate Ice Cream",
+"calories": 143,
+"serving": "1/2 cup (70g)",
+"category": "Desserts"
+},
+{
+"name": "Cake",
+"calories": 235,
+"serving": "1 slice (80g)",
+"category": "Desserts"
+},
+{
+"name": "Chocolate Cake",
+"calories": 352,
+"serving": "1 slice (95g)",
+"category": "Desserts"
+},
+{
+"name": "Brownie",
+"calories": 112,
+"serving": "1 square (24g)",
+"category": "Desserts"
+},
+{
+"name": "Cookie",
+"calories": 50,
+"serving": "1 medium (12g)",
+"category": "Desserts"
+},
+{
+"name": "Donut",
+"calories": 250,
+"serving": "1 medium (60g)",
+"category": "Desserts"
+},
+{
+"name": "Muffin",
+"calories": 425,
+"serving": "1 large (120g)",
+"category": "Desserts"
+},
+{
+"name": "Cupcake",
+"calories": 305,
+"serving": "1 medium (80g)",
+"category": "Desserts"
+},
+{
+"name": "Pie",
+"calories": 296,
+"serving": "1 slice (125g)",
+"category": "Desserts"
+},
+{
+"name": "Cheesecake",
+"calories": 321,
+"serving": "1 slice (100g)",
+"category": "Desserts"
+},
+{
+"name": "Pudding",
+"calories": 150,
+"serving": "1/2 cup (140g)",
+"category": "Desserts"
+},
+{
+"name": "Chocolate Bar",
+"calories": 235,
+"serving": "1 bar (45g)",
+"category": "Desserts"
+},
+{
+"name": "Dark Chocolate",
+"calories": 170,
+"serving": "1 oz (28g)",
+"category": "Desserts"
+},
+{
+"name": "Water",
+"calories": 0,
+"serving": "1 glass (240ml)",
+"category": "Beverages"
+},
+{
+"name": "Masala Chai",
+"calories": 80,
+"serving": "1 cup (200ml)",
+"category": "Beverages"
+},
+{
+"name": "Black Tea",
+"calories": 2,
+"serving": "1 cup (240ml)",
+"category": "Beverages"
+},
+{
+"name": "Green Tea",
+"calories": 2,
+"serving": "1 cup (240ml)",
+"category": "Beverages"
+},
+{
+"name": "Coffee",
+"calories": 5,
+"serving": "1 cup (240ml)",
+"category": "Beverages"
+},
+{
+"name": "Coffee with Milk",
+"calories": 40,
+"serving": "1 cup (240ml)",
+"category": "Beverages"
+},
+{
+"name": "Cappuccino",
+"calories": 80,
+"serving": "1 cup (240ml)",
+"category": "Beverages"
+},
+{
+"name": "Latte",
+"calories": 120,
+"serving": "1 cup (240ml)",
+"category": "Beverages"
+},
+{
+"name": "Milk",
+"calories": 120,
+"serving": "1 glass (250ml)",
+"category": "Beverages"
+},
+{
+"name": "Skim Milk",
+"calories": 83,
+"serving": "1 glass (250ml)",
+"category": "Beverages"
+},
+{
+"name": "Almond Milk",
+"calories": 30,
+"serving": "1 glass (250ml)",
+"category": "Beverages"
+},
+{
+"name": "Lassi",
+"calories": 120,
+"serving": "1 glass (250ml)",
+"category": "Beverages"
+},
+{
+"name": "Mango Lassi",
+"calories": 200,
+"serving": "1 glass (250ml)",
+"category": "Beverages"
+},
+{
+"name": "Fresh Juice",
+"calories": 110,
+"serving": "1 glass (250ml)",
+"category": "Beverages"
+},
+{
+"name": "Apple Juice",
+"calories": 115,
+"serving": "1 glass (250ml)",
+"category": "Beverages"
+},
+{
+"name": "Mango Juice",
+"calories": 140,
+"serving": "1 glass (250ml)",
+"category": "Beverages"
+},
+{
+"name": "Coconut Water",
+"calories": 46,
+"serving": "1 glass (250ml)",
+"category": "Beverages"
+},
+{
+"name": "Soda",
+"calories": 140,
+"serving": "1 can (355ml)",
+"category": "Beverages"
+},
+{
+"name": "Sports Drink",
+"calories": 80,
+"serving": "1 bottle (500ml)",
+"category": "Beverages"
+},
+{
+"name": "Energy Drink",
+"calories": 110,
+"serving": "1 can (250ml)",
+"category": "Beverages"
+},
+{
+"name": "Smoothie",
+"calories": 200,
+"serving": "1 glass (250ml)",
+"category": "Beverages"
+},
+{
+"name": "Hamburger",
+"calories": 250,
+"serving": "1 burger (100g)",
+"category": "Fast Food"
+},
+{
+"name": "Cheeseburger",
+"calories": 300,
+"serving": "1 burger (120g)",
+"category": "Fast Food"
+},
+{
+"name": "Big Mac",
+"calories": 550,
+"serving": "1 burger (215g)",
+"category": "Fast Food"
+},
+{
+"name": "Pizza Slice",
+"calories": 285,
+"serving": "1 slice (125g)",
+"category": "Fast Food"
+},
+{
+"name": "Pepperoni Pizza",
+"calories": 313,
+"serving": "1 slice (125g)",
+"category": "Fast Food"
+},
+{
+"name": "Hot Dog",
+"calories": 290,
+"serving": "1 frank with bun (100g)",
+"category": "Fast Food"
+},
+{
+"name": "Fried Chicken",
+"calories": 320,
+"serving": "1 piece (150g)",
+"category": "Fast Food"
+},
+{
+"name": "Chicken Nuggets",
+"calories": 280,
+"serving": "6 pieces (100g)",
+"category": "Fast Food"
+},
+{
+"name": "Chicken Wings",
+"calories": 240,
+"serving": "4 pieces (120g)",
+"category": "Fast Food"
+},
+{
+"name": "Sub Sandwich",
+"calories": 410,
+"serving": "6 inch sub (200g)",
+"category": "Fast Food"
+},
+{
+"name": "Tacos",
+"calories": 170,
+"serving": "1 taco (100g)",
+"category": "Fast Food"
+},
+{
+"name": "Burrito",
+"calories": 470,
+"serving": "1 burrito (250g)",
+"category": "Fast Food"
+},
+{
+"name": "Nachos",
+"calories": 350,
+"serving": "1 serving (150g)",
+"category": "Fast Food"
+},
+{
+"name": "Onion Rings",
+"calories": 320,
+"serving": "1 serving (100g)",
+"category": "Fast Food"
+},
+{
+"name": "Mozzarella Sticks",
+"calories": 300,
+"serving": "5 pieces (120g)",
+"category": "Fast Food"
+},
+{
+"name": "Chicken Breast",
+"calories": 165,
+"serving": "100g cooked",
+"category": "Protein"
+},
+{
+"name": "Chicken Thigh",
+"calories": 209,
+"serving": "100g cooked",
+"category": "Protein"
+},
+{
+"name": "Ground Beef",
+"calories": 250,
+"serving": "100g cooked",
+"category": "Protein"
+},
+{
+"name": "Lean Beef",
+"calories": 183,
+"serving": "100g cooked",
+"category": "Protein"
+},
+{
+"name": "Pork Chop",
+"calories": 231,
+"serving": "100g cooked",
+"category": "Protein"
+},
+{
+"name": "Bacon",
+"calories": 541,
+"serving": "100g cooked",
+"category": "Protein"
+},
+{
+"name": "Salmon",
+"calories": 206,
+"serving": "100g cooked",
+"category": "Protein"
+},
+{
+"name": "Tuna",
+"calories": 130,
+"serving": "100g cooked",
+"category": "Protein"
+},
+{
+"name": "Shrimp",
+"calories": 99,
+"serving": "100g cooked",
+"category": "Protein"
+},
+{
+"name": "Tilapia",
+"calories": 129,
+"serving": "100g cooked",
+"category": "Protein"
+},
+{
+"name": "Tofu",
+"calories": 76,
+"serving": "100g",
+"category": "Protein"
+},
+{
+"name": "Cottage Cheese",
+"calories": 98,
+"serving": "100g",
+"category": "Protein"
+},
+{
+"name": "Paneer",
+"calories": 265,
+"serving": "100g",
+"category": "Protein"
+},
+{
+"name": "Protein Powder",
+"calories": 120,
+"serving": "1 scoop (30g)",
+"category": "Protein"
+}
+]

@@ -11,6 +11,7 @@ import {
   type User,
 } from 'firebase/auth';
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { deleteUserData } from '../data/store';
 import { auth } from '../firebase/app';
 import { createProfile, deleteProfile, waitForSave, type NewProfile } from './profile';
 
@@ -26,7 +27,11 @@ interface AuthContextValue {
   logIn: (email: string, password: string) => Promise<void>;
   logOut: () => Promise<void>;
   resetPassword: (email: string) => Promise<void>;
-  /** Permanently removes the signed-in user's own profile and login. */
+  /** True while the account is being removed. */
+  deleting: boolean;
+  /** Why the last deletion stopped part way, if it did. */
+  deletionError: unknown;
+  /** Permanently removes the signed-in user's own data and login. */
   deleteAccount: (password: string) => Promise<void>;
 }
 
@@ -37,6 +42,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [initialising, setInitialising] = useState(true);
   const [registering, setRegistering] = useState(false);
   const [registrationError, setRegistrationError] = useState<unknown>(null);
+  const [deleting, setDeleting] = useState(false);
+  const [deletionError, setDeletionError] = useState<unknown>(null);
 
   useEffect(
     () =>
@@ -53,6 +60,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       initialising,
       registering,
       registrationError,
+      deleting,
+      deletionError,
       async register(email, password, profile) {
         setRegistrationError(null);
         setRegistering(true);
@@ -75,6 +84,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       },
       async logOut() {
         setRegistrationError(null);
+        setDeletionError(null);
         await signOut(auth);
       },
       resetPassword: (email) => sendPasswordResetEmail(auth, email),
@@ -84,12 +94,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         // Proves it is really the account owner before anything is removed.
         await reauthenticateWithCredential(current, EmailAuthProvider.credential(current.email, password));
         await current.getIdToken(true);
-        // Data first: once the login is gone, the rules would not allow removing it.
-        await deleteProfile(current.uid);
-        await deleteUser(current);
+        setDeletionError(null);
+        setDeleting(true);
+        try {
+          // Data first: once the login is gone, the rules would not allow removing it.
+          await deleteUserData(current.uid);
+          await deleteProfile(current.uid);
+          await deleteUser(current);
+        } catch (error) {
+          setDeletionError(error);
+          throw error;
+        } finally {
+          setDeleting(false);
+        }
       },
     }),
-    [user, initialising, registering, registrationError],
+    [user, initialising, registering, registrationError, deleting, deletionError],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

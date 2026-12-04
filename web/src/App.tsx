@@ -1,6 +1,6 @@
 import { Navigate, Outlet, Route, Routes } from 'react-router';
 import { useAuth } from './auth/AuthProvider';
-import { HomePage } from './pages/HomePage';
+import { ProfileGate } from './components/ProfileGate';
 import { LoginPage } from './pages/LoginPage';
 import { RegisterPage } from './pages/RegisterPage';
 import { ResetPasswordPage } from './pages/ResetPasswordPage';
@@ -22,14 +22,13 @@ export function App() {
   return (
     <Routes>
       <Route element={<SignedIn />}>
-        <Route path="/" element={<HomePage />} />
+        <Route path="/*" element={<ProfileGate />} />
       </Route>
       <Route element={<SignedOut />}>
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
         <Route path="/reset" element={<ResetPasswordPage />} />
       </Route>
-      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
 }

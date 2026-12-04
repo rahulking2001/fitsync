@@ -3,9 +3,9 @@ import { useAuth } from '../auth/AuthProvider';
 import { errorMessage } from '../auth/errors';
 
 export function DeleteAccount() {
-  const { deleteAccount } = useAuth();
+  const { deleteAccount, deletionError } = useAuth();
   const [password, setPassword] = useState('');
-  const [error, setError] = useState('');
+  const [error, setError] = useState(() => (deletionError ? errorMessage(deletionError) : ''));
   const [busy, setBusy] = useState(false);
 
   async function submit(event: FormEvent) {
@@ -21,9 +21,9 @@ export function DeleteAccount() {
   }
 
   return (
-    <details className="card danger">
+    <details className="card danger" open={deletionError ? true : undefined}>
       <summary>Delete account</summary>
-      <p>This permanently removes your profile and login. It cannot be undone.</p>
+      <p>This permanently removes your profile, records and login, and disconnects a partner. It cannot be undone.</p>
       <form onSubmit={submit}>
         <label>
           Enter your password to confirm

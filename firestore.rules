@@ -4,12 +4,20 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // A user's private profile. Only that user can read or write it.
-    match /users/{userId} {
-      function isOwner() {
-        return request.auth != null && request.auth.uid == userId;
-      }
+    function signedIn() { return request.auth != null; }
+    function isUser(uid) { return signedIn() && request.auth.uid == uid; }
+    function isDate(value) { return value is string && value.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$'); }
+    function text(value, max) { return value is string && value.size() <= max; }
+    function count(value, max) { return value is number && value >= 0 && value <= max; }
+    function validAvatar(a) {
+      return a is map && a.keys().hasOnly(['color', 'photo'])
+        && text(a.color, 20) && text(a.photo, 60000)
+        && (a.photo == '' || a.photo.matches('^data:image/jpeg;base64,.*'));
+    }
 
+    /* ---------- Private data: only the owner, never the partner ---------- */
+
+    match /users/{userId} {
       function validPreferences(p) {
         return p is map
           && p.keys().hasOnly(['theme', 'waterGoalMl'])
@@ -20,30 +28,154 @@ service cloud.firestore {
           && p.waterGoalMl <= 10000;
       }
 
+      function validGoals(g) {
+        return g is map && g.keys().hasOnly(['steps', 'sleepMin', 'protein', 'workouts'])
+          && count(g.steps, 100000) && count(g.sleepMin, 1440)
+          && count(g.protein, 500) && count(g.workouts, 14);
+      }
+
+      function validShare(s) {
+        return s is map && s.keys().hasOnly(['water', 'steps', 'sleep', 'workouts', 'nutrition'])
+          && s.water is bool && s.steps is bool && s.sleep is bool
+          && s.workouts is bool && s.nutrition is bool;
+      }
+
       function validProfile(data) {
-        return data.keys().hasOnly(['displayName', 'preferences', 'timezone', 'createdAt', 'updatedAt'])
+        return data.keys().hasOnly(['displayName', 'preferences', 'timezone', 'createdAt', 'updatedAt',
+                                    'avatar', 'goals', 'share', 'layout', 'mealCategories'])
           && data.keys().hasAll(['displayName', 'preferences', 'timezone', 'createdAt', 'updatedAt'])
           && data.displayName is string
           && data.displayName.size() >= 1
           && data.displayName.size() <= 50
           && data.timezone == 'Asia/Kolkata'
           && validPreferences(data.preferences)
+          && (!('avatar' in data) || validAvatar(data.avatar))
+          && (!('goals' in data) || validGoals(data.goals))
+          && (!('share' in data) || validShare(data.share))
+          && (!('layout' in data) || (data.layout is list && data.layout.size() <= 60))
+          && (!('mealCategories' in data) || (data.mealCategories is list && data.mealCategories.size() <= 20))
           && data.updatedAt == request.time;
       }
 
-      allow get: if isOwner();
-      allow create: if isOwner()
+      allow get: if isUser(userId);
+      allow create: if isUser(userId)
         && validProfile(request.resource.data)
         && request.resource.data.createdAt == request.time;
-      allow update: if isOwner()
+      allow update: if isUser(userId)
         && validProfile(request.resource.data)
         && request.resource.data.createdAt == resource.data.createdAt;
       // Account deletion: owner only, and only within 5 minutes of entering the password.
-      // When more per-user or group data is added, its cleanup must be added too.
-      allow delete: if isOwner()
+      allow delete: if isUser(userId)
         && request.time.toMillis() / 1000 - request.auth.token.auth_time < 300;
       // No listing of users.
       allow list: if false;
+
+      match /trackers/{trackerId} {
+        function validTracker(t) {
+          return t.keys().hasOnly(['name', 'description', 'category', 'kind', 'type', 'unit', 'goal',
+                                   'schedule', 'startDate', 'status', 'pauses', 'shared', 'reminder', 'createdAt'])
+            && t.keys().hasAll(['name', 'kind', 'type', 'schedule', 'startDate', 'status', 'pauses', 'shared'])
+            && text(t.name, 60) && t.name.size() >= 1
+            && text(t.description, 300) && text(t.category, 40) && text(t.unit, 20) && text(t.reminder, 5)
+            && t.kind in ['habit', 'task', 'tracker']
+            && t.type in ['check', 'number', 'duration', 'quantity', 'rating']
+            && count(t.goal, 1000000)
+            && t.schedule is map && t.schedule.type in ['daily', 'weekdays', 'weekly', 'every', 'once']
+            && t.schedule.days is list && t.schedule.days.size() <= 7
+            && isDate(t.startDate)
+            && t.status in ['active', 'paused', 'archived']
+            && t.pauses is list && t.pauses.size() <= 200
+            && t.shared is bool;
+        }
+        allow read, delete: if isUser(userId);
+        allow create, update: if isUser(userId) && validTracker(request.resource.data);
+      }
+
+      // One document per calendar date; the ID is the date.
+      match /days/{date} {
+        function validDay(d) {
+          return d.keys().hasOnly(['date', 'entries', 'water', 'steps', 'sleep', 'foods', 'workouts', 'note', 'updatedAt'])
+            && d.date == date && isDate(d.date)
+            && d.updatedAt == request.time
+            && (!('entries' in d) || (d.entries is map && d.entries.size() <= 200))
+            && (!('water' in d) || count(d.water, 20000))
+            && (!('steps' in d) || count(d.steps, 200000))
+            && (!('sleep' in d) || d.sleep == null || (d.sleep is map && count(d.sleep.min, 1440)))
+            && (!('foods' in d) || (d.foods is list && d.foods.size() <= 100))
+            && (!('workouts' in d) || (d.workouts is list && d.workouts.size() <= 30))
+            && (!('note' in d) || text(d.note, 4000));
+        }
+        allow read, delete: if isUser(userId);
+        allow create, update: if isUser(userId) && validDay(request.resource.data);
+      }
+    }
+
+    /* ---------- Invitations: single use, expiring, impossible to list or guess ---------- */
+
+    match /invites/{code} {
+      // Knowing the exact 12-character random code is what grants access.
+      allow get: if signedIn();
+      allow list: if signedIn() && resource.data.ownerUid == request.auth.uid;
+      allow create: if signedIn()
+        && code.matches('^[A-HJ-NP-Z2-9]{12}$')
+        && request.resource.data.keys().hasOnly(['ownerUid', 'createdAt', 'expiresAt'])
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.expiresAt is timestamp
+        && request.resource.data.expiresAt > request.time
+        && request.resource.data.expiresAt < request.time + duration.value(8, 'd')
+        && !exists(/databases/$(database)/documents/pairs/$(code));
+      // The owner may cancel it. The person accepting it removes it as part of connecting.
+      allow delete: if signedIn() && (
+        resource.data.ownerUid == request.auth.uid
+        || (!exists(/databases/$(database)/documents/pairs/$(code))
+            && existsAfter(/databases/$(database)/documents/pairs/$(code))
+            && getAfter(/databases/$(database)/documents/pairs/$(code)).data.members[1] == request.auth.uid));
+    }
+
+    /* ---------- A connection between exactly two people ---------- */
+
+    match /pairs/{pairId} {
+      function isMember() {
+        return signedIn()
+          && request.auth.uid in get(/databases/$(database)/documents/pairs/$(pairId)).data.members;
+      }
+
+      allow read: if signedIn() && request.auth.uid in resource.data.members;
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['members', 'createdAt'])
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.members is list
+        && request.resource.data.members.size() == 2
+        && request.resource.data.members[1] == request.auth.uid
+        && request.resource.data.members[0] != request.auth.uid
+        && get(/databases/$(database)/documents/invites/$(pairId)).data.ownerUid == request.resource.data.members[0]
+        && get(/databases/$(database)/documents/invites/$(pairId)).data.expiresAt > request.time
+        && !existsAfter(/databases/$(database)/documents/invites/$(pairId));
+      allow delete: if signedIn() && request.auth.uid in resource.data.members;
+      allow update: if false;
+
+      // What each person chose to share. Both read it; each writes only their own.
+      match /members/{userId} {
+        allow read, delete: if isMember();
+        allow create, update: if isMember() && isUser(userId)
+          && request.resource.data.keys().hasOnly(['name', 'avatar', 'updatedAt'])
+          && text(request.resource.data.name, 50)
+          && validAvatar(request.resource.data.avatar);
+
+        match /days/{date} {
+          allow read, delete: if isMember();
+          // The member card must still exist: disconnecting removes it first, so the
+          // other person's open app cannot re-publish while the removal is running.
+          allow create, update: if isMember() && isUser(userId)
+            && exists(/databases/$(database)/documents/pairs/$(pairId)/members/$(userId))
+            && request.resource.data.keys().hasOnly(['date', 'items', 'water', 'waterGoal', 'steps', 'stepGoal',
+                 'sleepMin', 'sleepGoal', 'workouts', 'protein', 'calories', 'updatedAt'])
+            && request.resource.data.date == date && isDate(date)
+            && (!('items' in request.resource.data) || request.resource.data.items.size() <= 100)
+            && (!('workouts' in request.resource.data) || request.resource.data.workouts.size() <= 30);
+        }
+      }
     }
 
     match /{document=**} {
