@@ -1,0 +1,49 @@
+rules_version = '2';
+
+// Everything is denied unless a rule below allows it.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // A user's private profile. Only that user can read or write it.
+    match /users/{userId} {
+      function isOwner() {
+        return request.auth != null && request.auth.uid == userId;
+      }
+
+      function validPreferences(p) {
+        return p is map
+          && p.keys().hasOnly(['theme', 'waterGoalMl'])
+          && p.keys().hasAll(['theme', 'waterGoalMl'])
+          && p.theme in ['system', 'light', 'dark']
+          && p.waterGoalMl is int
+          && p.waterGoalMl >= 250
+          && p.waterGoalMl <= 10000;
+      }
+
+      function validProfile(data) {
+        return data.keys().hasOnly(['displayName', 'preferences', 'timezone', 'createdAt', 'updatedAt'])
+          && data.keys().hasAll(['displayName', 'preferences', 'timezone', 'createdAt', 'updatedAt'])
+          && data.displayName is string
+          && data.displayName.size() >= 1
+          && data.displayName.size() <= 50
+          && data.timezone == 'Asia/Kolkata'
+          && validPreferences(data.preferences)
+          && data.updatedAt == request.time;
+      }
+
+      allow get: if isOwner();
+      allow create: if isOwner()
+        && validProfile(request.resource.data)
+        && request.resource.data.createdAt == request.time;
+      allow update: if isOwner()
+        && validProfile(request.resource.data)
+        && request.resource.data.createdAt == resource.data.createdAt;
+      // No listing of users. Account deletion is added in a later stage.
+      allow list, delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
