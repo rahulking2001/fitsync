@@ -378,6 +378,11 @@ try {
 
   assert.deepEqual(errors, []);
   step('no page errors');
+} catch (error) {
+  // Print what each open page showed, so a failure on CI can be understood.
+  for (const context of browser.contexts())
+    for (const page of context.pages()) console.log(`--- ${page.url()}\n${(await page.locator('body').innerText().catch(() => '')).slice(0, 1500)}`);
+  throw error;
 } finally {
   await browser.close();
   await server.httpServer.close();

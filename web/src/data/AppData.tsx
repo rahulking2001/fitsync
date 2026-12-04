@@ -85,10 +85,14 @@ export function AppDataProvider({ uid, profile, children }: { uid: string; profi
     }, loadFailed),
     [uid, from, loadFailed],
   );
+  // Only a connection the server has confirmed counts. Listening to its shared data any
+  // earlier can be refused by the rules, and a refused listener never recovers.
   useEffect(
-    () => onSnapshot(store.pairsQuery(uid), (snap) => {
-      const first = [...snap.docs].sort((a, b) => a.id.localeCompare(b.id))[0];
-      setPair(first ? { id: first.id, members: first.data().members as string[] } : null);
+    () => onSnapshot(store.pairsQuery(uid), { includeMetadataChanges: true }, (snap) => {
+      const first = snap.docs.filter((d) => !d.metadata.hasPendingWrites).sort((a, b) => a.id.localeCompare(b.id))[0];
+      const next = first ? { id: first.id, members: first.data().members as string[] } : null;
+      // Metadata-only updates must not replace the object and restart effects.
+      setPair((old) => (old?.id === next?.id ? old : next));
     }, loadFailed),
     [uid, loadFailed],
   );
