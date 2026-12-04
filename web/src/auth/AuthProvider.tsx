@@ -1,6 +1,9 @@
 import {
   createUserWithEmailAndPassword,
+  deleteUser,
+  EmailAuthProvider,
   onAuthStateChanged,
+  reauthenticateWithCredential,
   sendPasswordResetEmail,
   signInWithEmailAndPassword,
   signOut,
@@ -9,7 +12,7 @@ import {
 } from 'firebase/auth';
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { auth } from '../firebase/app';
-import { createProfile, waitForSave, type NewProfile } from './profile';
+import { createProfile, deleteProfile, waitForSave, type NewProfile } from './profile';
 
 interface AuthContextValue {
   user: User | null;
@@ -23,6 +26,8 @@ interface AuthContextValue {
   logIn: (email: string, password: string) => Promise<void>;
   logOut: () => Promise<void>;
   resetPassword: (email: string) => Promise<void>;
+  /** Permanently removes the signed-in user's own profile and login. */
+  deleteAccount: (password: string) => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null);
@@ -73,6 +78,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         await signOut(auth);
       },
       resetPassword: (email) => sendPasswordResetEmail(auth, email),
+      async deleteAccount(password) {
+        const current = auth.currentUser;
+        if (!current?.email) throw new Error('Not signed in');
+        // Proves it is really the account owner before anything is removed.
+        await reauthenticateWithCredential(current, EmailAuthProvider.credential(current.email, password));
+        await current.getIdToken(true);
+        // Data first: once the login is gone, the rules would not allow removing it.
+        await deleteProfile(current.uid);
+        await deleteUser(current);
+      },
     }),
     [user, initialising, registering, registrationError],
   );

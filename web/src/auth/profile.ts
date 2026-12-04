@@ -1,4 +1,5 @@
-import { doc, onSnapshot, serverTimestamp, setDoc } from 'firebase/firestore';
+import { FirebaseError } from 'firebase/app';
+import { deleteDoc, doc, onSnapshot, serverTimestamp, setDoc } from 'firebase/firestore';
 import { db } from '../firebase/app';
 
 export type Theme = 'system' | 'light' | 'dark';
@@ -32,6 +33,17 @@ export function createProfile(uid: string, { displayName, preferences }: NewProf
     timezone: TIMEZONE,
     createdAt: serverTimestamp(),
     updatedAt: serverTimestamp(),
+  });
+}
+
+/**
+ * Resolves only once the server has confirmed the deletion, so the login is never
+ * removed while the profile is still stored.
+ */
+export function deleteProfile(uid: string, ms = 15_000) {
+  return new Promise<void>((resolve, reject) => {
+    const timer = setTimeout(() => reject(new FirebaseError('unavailable', 'Timed out')), ms);
+    deleteDoc(profileRef(uid)).then(resolve, reject).finally(() => clearTimeout(timer));
   });
 }
 

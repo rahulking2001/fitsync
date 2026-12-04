@@ -12,6 +12,7 @@ const MESSAGES: Record<string, string> = {
   'auth/network-request-failed': 'Network problem. Check your connection and try again.',
   'auth/operation-not-allowed': 'Email/password sign-in is not enabled in the Firebase console.',
   'auth/configuration-not-found': 'Firebase Authentication has not been set up for this project yet.',
+  unavailable: 'The database could not be reached. Your account was not deleted. Try again.',
   'permission-denied': 'The database refused the request. Check that the Firestore rules are published.',
 };
 

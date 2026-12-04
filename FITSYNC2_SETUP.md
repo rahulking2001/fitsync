@@ -13,9 +13,7 @@ Everything here works on the free **Spark** plan. Do not add a billing account.
 2. **Firestore**: Build > Firestore Database > Create database > Standard edition >
    database ID `(default)` > location `asia-south1` (Mumbai; cannot be changed later) >
    **Start in production mode**.
-3. **Publish the rules**: Firestore Database > Rules > delete what is there > paste the whole
-   of `firestore.rules` > Publish. Repeat this whenever that file changes.
-   Never use test-mode rules.
+3. **Rules**: published automatically by deployment (section 6). Never use test-mode rules.
 4. **Web app**: Project settings > General > Your apps. The app is already registered and its
    configuration is in `web/src/firebase/config.ts`. These values are public identifiers,
    not passwords. Never commit a service account key.
@@ -39,7 +37,7 @@ profile. Sharing between the two of you will require an invitation (a later stag
 ## 5. Tests
 
 GitHub Actions (`.github/workflows/ci.yml`) builds the app and tests the rules and the login
-flows against local emulators. It uses no secrets and deploys nothing. On a fork, open the
+flows against local emulators. Tests use no secrets; deployment is described in section 6. On a fork, open the
 **Actions** tab once and enable workflows.
 
 To run on your own computer (Node 22.12+, Java 21+):
@@ -55,12 +53,29 @@ npm run test:e2e
 
 ## 6. Deployment
 
-Not done yet. `firebase.json` is ready for Firebase Hosting; deployment steps come in a later
-stage, after sign-up has been checked against the real project.
+`.github/workflows/ci.yml` deploys Hosting and the Firestore rules after the tests pass, once
+this one-time authorisation is in place:
+
+1. Google Cloud console > IAM & Admin > Service accounts (project `fitsync-e55a0`) > Create
+   service account, with these roles: Firebase Hosting Admin, Firebase Rules Admin,
+   Service Usage Consumer, Service Account User.
+2. Open it > Keys > Add key > JSON. A file downloads.
+3. GitHub fork > Settings > Secrets and variables > Actions > New repository secret, named
+   `FIREBASE_SERVICE_ACCOUNT`, containing the whole file. Then delete the downloaded file.
+
+The key is a real password for your project: never commit it or paste it into a chat.
+Pushing to `fitsync-firebase-migration` then deploys to https://fitsync-e55a0.web.app.
+
+## Account deletion
+
+Users delete their own account from the home screen after re-entering their password. The
+profile is removed first, then the login. The rules require a sign-in from the last 5 minutes.
+No groups or other user data exist yet; each later feature must add its cleanup here.
+Another device that is still signed in could recreate a profile for up to an hour.
 
 ## Not in Stage 1
 
-Account deletion, profile editing, two-person groups, widgets, trackers, calendar, analytics.
+Profile editing, two-person groups, widgets, trackers, calendar, analytics.
 
 ## Known dependency warnings
 

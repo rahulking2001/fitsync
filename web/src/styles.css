@@ -81,3 +81,5 @@ button svg { width: 1.1rem; height: 1.1rem; }
 dl { display: grid; grid-template-columns: auto 1fr; gap: 0.4rem 1rem; }
 dt { color: var(--muted); }
 dd { margin: 0; }
+.danger { margin-top: 1.5rem; }
+summary { cursor: pointer; font-weight: 600; min-height: 24px; }

@@ -49,10 +49,19 @@ test('another signed-in user cannot read, write or delete the profile', async ()
   await assertFails(deleteDoc(doc(as('bob'), 'users/alice')));
 });
 
-test('users cannot be listed, and profiles cannot be deleted yet', async () => {
+test('users cannot be listed', async () => {
   await seed('alice');
   await assertFails(getDocs(collection(as('alice'), 'users')));
-  await assertFails(deleteDoc(doc(as('alice'), 'users/alice')));
+});
+
+test('deletion needs a recent password sign-in by the owner', async () => {
+  await seed('alice');
+  const now = Math.floor(Date.now() / 1000);
+  const signedIn = (uid, secondsAgo) =>
+    env.authenticatedContext(uid, { auth_time: now - secondsAgo }).firestore();
+  await assertFails(deleteDoc(doc(signedIn('alice', 3600), 'users/alice')));
+  await assertFails(deleteDoc(doc(signedIn('bob', 0), 'users/alice')));
+  await assertSucceeds(deleteDoc(doc(signedIn('alice', 10), 'users/alice')));
 });
 
 test('invalid or extra fields are rejected', async () => {

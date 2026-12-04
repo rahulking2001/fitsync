@@ -6,7 +6,8 @@ on:
   pull_request:
   workflow_dispatch:
 
-# Test only: no secrets, no deployment.
+# Tests need no secrets. Deployment runs only after tests pass, and only if the
+# FIREBASE_SERVICE_ACCOUNT repository secret has been added.
 permissions:
   contents: read
 
@@ -17,13 +18,13 @@ jobs:
       run:
         working-directory: web
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
           cache-dependency-path: web/package-lock.json
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: 21
@@ -32,3 +33,41 @@ jobs:
       - run: npm run test:rules
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
+
+  deploy:
+    needs: test
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/fitsync-firebase-migration'
+    runs-on: ubuntu-latest
+    concurrency: firebase-deploy
+    env:
+      HAS_KEY: ${{ secrets.FIREBASE_SERVICE_ACCOUNT != '' }}
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - name: Explain skipped deployment
+        if: env.HAS_KEY != 'true'
+        working-directory: .
+        run: echo "::notice::Not deployed. Add the FIREBASE_SERVICE_ACCOUNT secret to enable deployment."
+      - uses: actions/checkout@v5
+        if: env.HAS_KEY == 'true'
+      - uses: actions/setup-node@v5
+        if: env.HAS_KEY == 'true'
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+        if: env.HAS_KEY == 'true'
+      - name: Deploy Hosting and Firestore rules
+        if: env.HAS_KEY == 'true'
+        env:
+          KEY_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/key.json"
+          printf '%s' "$KEY_JSON" > "$GOOGLE_APPLICATION_CREDENTIALS"
+          trap 'rm -f "$GOOGLE_APPLICATION_CREDENTIALS"' EXIT
+          npx firebase deploy --only hosting,firestore:rules --project fitsync-e55a0 --config ../firebase.json --non-interactive
+      - name: Check the live site
+        if: env.HAS_KEY == 'true'
+        run: npx playwright install --with-deps chromium && node tests/smoke.mjs

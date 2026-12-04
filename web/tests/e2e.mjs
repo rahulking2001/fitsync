@@ -84,6 +84,32 @@ try {
   assert.ok(codes.oobCodes.some((x) => x.email === 'asha@example.com' && x.requestType === 'PASSWORD_RESET'));
   step('password reset is requested');
 
+  // Ravi deletes his own account; Asha must be unaffected.
+  const profiles = async () => {
+    const url = 'http://127.0.0.1:8080/v1/projects/demo-fitsync/databases/(default)/documents/users';
+    const body = await (await fetch(url, { headers: { Authorization: 'Bearer owner' } })).json();
+    return (body.documents ?? []).map((d) => d.fields.displayName.stringValue).sort();
+  };
+  assert.deepEqual(await profiles(), ['Asha', 'Ravi']);
+  await b.page.getByText('Delete account', { exact: true }).click();
+  await b.page.fill('[name=deletePassword]', 'wrong-password');
+  await b.page.getByRole('button', { name: 'Delete my account' }).click();
+  await b.page.getByText('Incorrect email or password.').waitFor();
+  assert.deepEqual(await profiles(), ['Asha', 'Ravi']);
+  step('account deletion refuses a wrong password');
+
+  await b.page.fill('[name=deletePassword]', 'test-pass-123');
+  await b.page.getByRole('button', { name: 'Delete my account' }).click();
+  await b.page.waitForURL(`${base}/login`);
+  assert.deepEqual(await profiles(), ['Asha']);
+  await b.page.fill('[name=email]', 'ravi@example.com');
+  await b.page.fill('[name=password]', 'test-pass-123');
+  await b.page.click('button[type=submit]');
+  await b.page.getByText('Incorrect email or password.').waitFor();
+  await a.page.reload();
+  await a.page.getByRole('heading', { name: 'Hello, Asha' }).waitFor();
+  step('deletion removes only that user\'s profile and login');
+
   assert.deepEqual(errors, []);
   step('no page errors');
 } finally {

@@ -38,8 +38,12 @@ service cloud.firestore {
       allow update: if isOwner()
         && validProfile(request.resource.data)
         && request.resource.data.createdAt == resource.data.createdAt;
-      // No listing of users. Account deletion is added in a later stage.
-      allow list, delete: if false;
+      // Account deletion: owner only, and only within 5 minutes of entering the password.
+      // When more per-user or group data is added, its cleanup must be added too.
+      allow delete: if isOwner()
+        && request.time.toMillis() / 1000 - request.auth.token.auth_time < 300;
+      // No listing of users.
+      allow list: if false;
     }
 
     match /{document=**} {

@@ -4,6 +4,7 @@ import { useAuth } from '../auth/AuthProvider';
 import { errorMessage } from '../auth/errors';
 import { createProfile, DEFAULT_PREFERENCES, watchProfile, type NewProfile, type ProfileState } from '../auth/profile';
 import { Brand } from '../components/AuthLayout';
+import { DeleteAccount } from '../components/DeleteAccount';
 import { PreferenceFields } from '../components/PreferenceFields';
 
 const THEME_LABELS = { system: 'Match my device', light: 'Light', dark: 'Dark' };
@@ -69,6 +70,7 @@ export function HomePage() {
             </section>
           </>
         )}
+        <DeleteAccount />
       </main>
     </>
   );
