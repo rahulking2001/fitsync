@@ -161,6 +161,9 @@ test('a pair needs a real, unused, unexpired invitation', async () => {
   await assertFails(setDoc(doc(as('bob'), 'pairs', CODE), { members: ['alice', 'bob'], createdAt: serverTimestamp() }));
   await env.withSecurityRulesDisabled((ctx) => setDoc(doc(ctx.firestore(), 'invites', CODE), { ownerUid: 'alice', expiresAt: Timestamp.fromMillis(Date.now() - 1000) }));
   await assertFails(accept('bob', 'alice'));
+  // An invitation cannot be edited, so the owner removes the expired one before making another.
+  await assertFails(setDoc(doc(as('alice'), 'invites', CODE), invite('alice')));
+  await assertSucceeds(deleteDoc(doc(as('alice'), 'invites', CODE)));
   await assertSucceeds(setDoc(doc(as('alice'), 'invites', CODE), invite('alice')));
   await assertFails(accept('alice', 'alice'));
   await assertFails(accept('bob', 'carol'));
